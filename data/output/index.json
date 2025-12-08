@@ -1,0 +1,851 @@
+{
+  "doc_count": 13,
+  "vocabulary_size": 10090,
+  "documents": [
+    {
+      "document_id": "0F64A61C-DF01-4F43-8B8D-F0319C41768E",
+      "top_terms": [
+        {
+          "term": "search",
+          "weight": 0.5781014234140969
+        },
+        {
+          "term": "engine",
+          "weight": 0.3548589728110516
+        },
+        {
+          "term": "web",
+          "weight": 0.2801051028068622
+        },
+        {
+          "term": "engines",
+          "weight": 0.23562635794653827
+        },
+        {
+          "term": "google",
+          "weight": 0.19737569350692724
+        },
+        {
+          "term": "inactive",
+          "weight": 0.1661213597707276
+        },
+        {
+          "term": "active",
+          "weight": 0.1548666834731436
+        },
+        {
+          "term": "yahoo",
+          "weight": 0.13975530066199504
+        },
+        {
+          "term": "com",
+          "weight": 0.10549390515025421
+        },
+        {
+          "term": "market",
+          "weight": 0.0944292572040507
+        },
+        {
+          "term": "sites",
+          "weight": 0.08944996295346871
+        },
+        {
+          "term": "retrieved",
+          "weight": 0.08464413364630079
+        },
+        {
+          "term": "information",
+          "weight": 0.08048080351430462
+        },
+        {
+          "term": "results",
+          "weight": 0.07977740267520265
+        },
+        {
+          "term": "archie",
+          "weight": 0.07902973862563883
+        }
+      ]
+    },
+    {
+      "document_id": "1F648A7F-2C64-458C-BFAF-463A071530ED",
+      "top_terms": [
+        {
+          "term": "database",
+          "weight": 0.7157810950912398
+        },
+        {
+          "term": "data",
+          "weight": 0.31881191464870273
+        },
+        {
+          "term": "dbms",
+          "weight": 0.25243948757325996
+        },
+        {
+          "term": "relational",
+          "weight": 0.16226774264522312
+        },
+        {
+          "term": "model",
+          "weight": 0.12793674154919993
+        },
+        {
+          "term": "databases",
+          "weight": 0.1217711154504433
+        },
+        {
+          "term": "sql",
+          "weight": 0.08952703042495067
+        },
+        {
+          "term": "storage",
+          "weight": 0.08630818573813694
+        },
+        {
+          "term": "query",
+          "weight": 0.08259012635668152
+        },
+        {
+          "term": "application",
+          "weight": 0.0820064517639441
+        },
+        {
+          "term": "dbmss",
+          "weight": 0.07682940926142695
+        },
+        {
+          "term": "systems",
+          "weight": 0.07552891970976863
+        },
+        {
+          "term": "security",
+          "weight": 0.07309729560115881
+        },
+        {
+          "term": "information",
+          "weight": 0.06457910862131785
+        },
+        {
+          "term": "software",
+          "weight": 0.06307136650094622
+        }
+      ]
+    },
+    {
+      "document_id": "6B3BD97C-DEF2-49BB-B2B6-80F2CD53C4D3",
+      "top_terms": [
+        {
+          "term": "retrieval",
+          "weight": 0.5014477181594988
+        },
+        {
+          "term": "information",
+          "weight": 0.4279399211921389
+        },
+        {
+          "term": "models",
+          "weight": 0.18369232046503003
+        },
+        {
+          "term": "search",
+          "weight": 0.17544033624248545
+        },
+        {
+          "term": "ir",
+          "weight": 0.1591246119276714
+        },
+        {
+          "term": "query",
+          "weight": 0.13276118333919962
+        },
+        {
+          "term": "documents",
+          "weight": 0.1083313684793767
+        },
+        {
+          "term": "machine",
+          "weight": 0.10699129011420692
+        },
+        {
+          "term": "model",
+          "weight": 0.10136312839330001
+        },
+        {
+          "term": "document",
+          "weight": 0.09680164343666342
+        },
+        {
+          "term": "systems",
+          "weight": 0.093254078121836
+        },
+        {
+          "term": "vector",
+          "weight": 0.09128806379217339
+        },
+        {
+          "term": "relevance",
+          "weight": 0.08151717342034814
+        },
+        {
+          "term": "ranking",
+          "weight": 0.08095052884906292
+        },
+        {
+          "term": "edit",
+          "weight": 0.0807025546715433
+        }
+      ]
+    },
+    {
+      "document_id": "doc_1",
+      "top_terms": [
+        {
+          "term": "retrieval",
+          "weight": 0.5046757956480262
+        },
+        {
+          "term": "information",
+          "weight": 0.42755316666348553
+        },
+        {
+          "term": "models",
+          "weight": 0.18213595607882768
+        },
+        {
+          "term": "search",
+          "weight": 0.1739538881942495
+        },
+        {
+          "term": "ir",
+          "weight": 0.1577764016250004
+        },
+        {
+          "term": "query",
+          "weight": 0.13163634166320506
+        },
+        {
+          "term": "documents",
+          "weight": 0.10741351255930864
+        },
+        {
+          "term": "document",
+          "weight": 0.10103313165305411
+        },
+        {
+          "term": "model",
+          "weight": 0.10050431207095178
+        },
+        {
+          "term": "systems",
+          "weight": 0.09648413958811371
+        },
+        {
+          "term": "machine",
+          "weight": 0.0909298184877487
+        },
+        {
+          "term": "vector",
+          "weight": 0.09051461016595848
+        },
+        {
+          "term": "10",
+          "weight": 0.08349786633323977
+        },
+        {
+          "term": "relevance",
+          "weight": 0.08082650532244329
+        },
+        {
+          "term": "ranking",
+          "weight": 0.0802646617435357
+        }
+      ]
+    },
+    {
+      "document_id": "doc_10",
+      "top_terms": [
+        {
+          "term": "information",
+          "weight": 0.643382151031132
+        },
+        {
+          "term": "seeking",
+          "weight": 0.37670161514261175
+        },
+        {
+          "term": "behaviour",
+          "weight": 0.14440731492904005
+        },
+        {
+          "term": "10",
+          "weight": 0.13821237951278978
+        },
+        {
+          "term": "professionals",
+          "weight": 0.13803690327941223
+        },
+        {
+          "term": "doi",
+          "weight": 0.13689283095309832
+        },
+        {
+          "term": "science",
+          "weight": 0.11846775386810554
+        },
+        {
+          "term": "wilson",
+          "weight": 0.10830548619678003
+        },
+        {
+          "term": "model",
+          "weight": 0.09886704457723769
+        },
+        {
+          "term": "behavior",
+          "weight": 0.09126188730206554
+        },
+        {
+          "term": "kuhlthau",
+          "weight": 0.09025457183065003
+        },
+        {
+          "term": "lawyers",
+          "weight": 0.09025457183065003
+        },
+        {
+          "term": "research",
+          "weight": 0.08578428680415094
+        },
+        {
+          "term": "journal",
+          "weight": 0.07779199444775575
+        },
+        {
+          "term": "ir",
+          "weight": 0.07461833750860379
+        }
+      ]
+    },
+    {
+      "document_id": "doc_2",
+      "top_terms": [
+        {
+          "term": "road",
+          "weight": 0.18181421763646882
+        },
+        {
+          "term": "coventry",
+          "weight": 0.18181421763646882
+        },
+        {
+          "term": "city",
+          "weight": 0.17918848425604378
+        },
+        {
+          "term": "featured",
+          "weight": 0.16105248244278172
+        },
+        {
+          "term": "wikipedia",
+          "weight": 0.14988536374797123
+        },
+        {
+          "term": "000",
+          "weight": 0.11199280266002735
+        },
+        {
+          "term": "route",
+          "weight": 0.10389383864941078
+        },
+        {
+          "term": "pictured",
+          "weight": 0.10389383864941078
+        },
+        {
+          "term": "ring",
+          "weight": 0.10389383864941078
+        },
+        {
+          "term": "consists",
+          "weight": 0.10389383864941078
+        },
+        {
+          "term": "party",
+          "weight": 0.10389383864941078
+        },
+        {
+          "term": "line",
+          "weight": 0.09931064616790813
+        },
+        {
+          "term": "robin",
+          "weight": 0.09931064616790813
+        },
+        {
+          "term": "free",
+          "weight": 0.0947018024181508
+        },
+        {
+          "term": "war",
+          "weight": 0.08947360135710097
+        }
+      ]
+    },
+    {
+      "document_id": "doc_3",
+      "top_terms": [
+        {
+          "term": "\u7f16\u8f91",
+          "weight": 0.31681745849240084
+        },
+        {
+          "term": "\u82f1\u8bed",
+          "weight": 0.23761309386930063
+        },
+        {
+          "term": "displaystyle",
+          "weight": 0.19801091155775052
+        },
+        {
+          "term": "\u9690\u85cf",
+          "weight": 0.15840872924620042
+        },
+        {
+          "term": "\u641c\u7d22",
+          "weight": 0.15840872924620042
+        },
+        {
+          "term": "\u4fe1\u606f\u6aa2\u7d22",
+          "weight": 0.15840872924620042
+        },
+        {
+          "term": "\u539f\u59cb\u5185\u5bb9",
+          "weight": 0.15840872924620042
+        },
+        {
+          "term": "\u79fb\u81f3\u4fa7\u680f",
+          "weight": 0.15840872924620042
+        },
+        {
+          "term": "information",
+          "weight": 0.13443105969898514
+        },
+        {
+          "term": "\u6982\u8ff0",
+          "weight": 0.11880654693465031
+        },
+        {
+          "term": "\u5b58\u6863",
+          "weight": 0.11880654693465031
+        },
+        {
+          "term": "proquest",
+          "weight": 0.11880654693465031
+        },
+        {
+          "term": "retrieval",
+          "weight": 0.09309221936488947
+        },
+        {
+          "term": "\u4fe1\u606f\u68c0\u7d22\u7684\u4e3b\u8981\u6280\u672f\u6307\u6807",
+          "weight": 0.07920436462310021
+        },
+        {
+          "term": "\u81ea\u7531\u7684\u767e\u79d1\u5168\u4e66",
+          "weight": 0.07920436462310021
+        }
+      ]
+    },
+    {
+      "document_id": "doc_4",
+      "top_terms": [
+        {
+          "term": "classification",
+          "weight": 0.5706045058564619
+        },
+        {
+          "term": "taxonomy",
+          "weight": 0.41289758927506237
+        },
+        {
+          "term": "taxonomies",
+          "weight": 0.17158187446112955
+        },
+        {
+          "term": "edit",
+          "weight": 0.13348343283482467
+        },
+        {
+          "term": "based",
+          "weight": 0.09053444632300205
+        },
+        {
+          "term": "instruments",
+          "weight": 0.08754548985615171
+        },
+        {
+          "term": "example",
+          "weight": 0.08304421280615175
+        },
+        {
+          "term": "approaches",
+          "weight": 0.08180046579977651
+        },
+        {
+          "term": "biological",
+          "weight": 0.0767651742590641
+        },
+        {
+          "term": "species",
+          "weight": 0.07303286533580464
+        },
+        {
+          "term": "sachs",
+          "weight": 0.07162812806412414
+        },
+        {
+          "term": "periodic",
+          "weight": 0.07162812806412414
+        },
+        {
+          "term": "concept",
+          "weight": 0.07041568047344604
+        },
+        {
+          "term": "classifications",
+          "weight": 0.06863274978445182
+        },
+        {
+          "term": "taxonomic",
+          "weight": 0.06863274978445182
+        }
+      ]
+    },
+    {
+      "document_id": "doc_5",
+      "top_terms": [
+        {
+          "term": "science",
+          "weight": 0.3940314001274828
+        },
+        {
+          "term": "technology",
+          "weight": 0.39221220136672263
+        },
+        {
+          "term": "sts",
+          "weight": 0.31616022264888305
+        },
+        {
+          "term": "studies",
+          "weight": 0.20828211751195064
+        },
+        {
+          "term": "society",
+          "weight": 0.2004368463537881
+        },
+        {
+          "term": "social",
+          "weight": 0.19593264755932097
+        },
+        {
+          "term": "deliberative",
+          "weight": 0.12071572137502809
+        },
+        {
+          "term": "sociotechnical",
+          "weight": 0.11496735369050293
+        },
+        {
+          "term": "innovation",
+          "weight": 0.11401518141842919
+        },
+        {
+          "term": "public",
+          "weight": 0.10092993677248781
+        },
+        {
+          "term": "thinking",
+          "weight": 0.0977222506369275
+        },
+        {
+          "term": "technological",
+          "weight": 0.0973252961734704
+        },
+        {
+          "term": "construction",
+          "weight": 0.09231235613756728
+        },
+        {
+          "term": "sociology",
+          "weight": 0.08791652965482598
+        },
+        {
+          "term": "10",
+          "weight": 0.08383646811223038
+        }
+      ]
+    },
+    {
+      "document_id": "doc_6",
+      "top_terms": [
+        {
+          "term": "philosophy",
+          "weight": 0.4777714896999834
+        },
+        {
+          "term": "information",
+          "weight": 0.3307221070228615
+        },
+        {
+          "term": "realism",
+          "weight": 0.1756894053696993
+        },
+        {
+          "term": "floridi",
+          "weight": 0.1756894053696993
+        },
+        {
+          "term": "science",
+          "weight": 0.1630569680029589
+        },
+        {
+          "term": "luciano",
+          "weight": 0.15971764124518117
+        },
+        {
+          "term": "naturalism",
+          "weight": 0.12777411299614494
+        },
+        {
+          "term": "philosophical",
+          "weight": 0.12104328051067725
+        },
+        {
+          "term": "theory",
+          "weight": 0.11439599049154532
+        },
+        {
+          "term": "language",
+          "weight": 0.1014428327380481
+        },
+        {
+          "term": "scientific",
+          "weight": 0.0876040004124712
+        },
+        {
+          "term": "edit",
+          "weight": 0.08735194714444228
+        },
+        {
+          "term": "ethics",
+          "weight": 0.0826407872181463
+        },
+        {
+          "term": "logic",
+          "weight": 0.08261722668018724
+        },
+        {
+          "term": "dualism",
+          "weight": 0.07985882062259059
+        }
+      ]
+    },
+    {
+      "document_id": "doc_7",
+      "top_terms": [
+        {
+          "term": "ontology",
+          "weight": 0.6588215120722941
+        },
+        {
+          "term": "ontologies",
+          "weight": 0.3817215665243698
+        },
+        {
+          "term": "10",
+          "weight": 0.18074876923365318
+        },
+        {
+          "term": "semantic",
+          "weight": 0.1265930789263627
+        },
+        {
+          "term": "engineering",
+          "weight": 0.123505442854988
+        },
+        {
+          "term": "domain",
+          "weight": 0.1080672624981145
+        },
+        {
+          "term": "upper",
+          "weight": 0.1049785294385051
+        },
+        {
+          "term": "information",
+          "weight": 0.09898707410053952
+        },
+        {
+          "term": "doi",
+          "weight": 0.09828720039112906
+        },
+        {
+          "term": "language",
+          "weight": 0.0952513029502112
+        },
+        {
+          "term": "retrieved",
+          "weight": 0.09356406877977341
+        },
+        {
+          "term": "knowledge",
+          "weight": 0.08931115656251098
+        },
+        {
+          "term": "model",
+          "weight": 0.08600130034223792
+        },
+        {
+          "term": "biomedical",
+          "weight": 0.0847378776594929
+        },
+        {
+          "term": "formal",
+          "weight": 0.0833661739271169
+        }
+      ]
+    },
+    {
+      "document_id": "doc_8",
+      "top_terms": [
+        {
+          "term": "knowledge",
+          "weight": 0.3744554655997913
+        },
+        {
+          "term": "ko",
+          "weight": 0.2622135430284487
+        },
+        {
+          "term": "information",
+          "weight": 0.20768847977115465
+        },
+        {
+          "term": "classification",
+          "weight": 0.20546040010300107
+        },
+        {
+          "term": "library",
+          "weight": 0.18833870009441764
+        },
+        {
+          "term": "approaches",
+          "weight": 0.17111545851719626
+        },
+        {
+          "term": "organization",
+          "weight": 0.16730988888501314
+        },
+        {
+          "term": "sharing",
+          "weight": 0.13549132647911946
+        },
+        {
+          "term": "systems",
+          "weight": 0.11968127819604307
+        },
+        {
+          "term": "subject",
+          "weight": 0.11895852303437768
+        },
+        {
+          "term": "edit",
+          "weight": 0.11153992592334211
+        },
+        {
+          "term": "analytic",
+          "weight": 0.10025848204533354
+        },
+        {
+          "term": "views",
+          "weight": 0.09591562107708125
+        },
+        {
+          "term": "decimal",
+          "weight": 0.09421806580294322
+        },
+        {
+          "term": "users",
+          "weight": 0.0920625216892639
+        }
+      ]
+    },
+    {
+      "document_id": "doc_9",
+      "top_terms": [
+        {
+          "term": "society",
+          "weight": 0.545435105651714
+        },
+        {
+          "term": "information",
+          "weight": 0.462841663862342
+        },
+        {
+          "term": "capitalism",
+          "weight": 0.17946784463885054
+        },
+        {
+          "term": "economy",
+          "weight": 0.15365700893433798
+        },
+        {
+          "term": "knowledge",
+          "weight": 0.15175911272614323
+        },
+        {
+          "term": "castells",
+          "weight": 0.12917273257683676
+        },
+        {
+          "term": "informational",
+          "weight": 0.10426725606258648
+        },
+        {
+          "term": "production",
+          "weight": 0.10426725606258648
+        },
+        {
+          "term": "economic",
+          "weight": 0.09073946989848611
+        },
+        {
+          "term": "technological",
+          "weight": 0.08550064153509578
+        },
+        {
+          "term": "social",
+          "weight": 0.08434563489459496
+        },
+        {
+          "term": "network",
+          "weight": 0.08429561306223797
+        },
+        {
+          "term": "new",
+          "weight": 0.08372916564201005
+        },
+        {
+          "term": "revolution",
+          "weight": 0.07682850446716899
+        },
+        {
+          "term": "capacity",
+          "weight": 0.07426255640228298
+        }
+      ]
+    }
+  ]
+}
