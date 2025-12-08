@@ -1,18 +1,22 @@
 import os
 import csv
+import io
+
+from flask import Flask, request, jsonify, Response
 from bs4 import BeautifulSoup
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-# ---------- PARAMETERS YOU CAN CHANGE ----------
+# ---------------- CONFIG ----------------
+
 HTML_DIR = "data/html"
-QUERIES_CSV = "data/queries.csv"         # put your queries.csv here
-RESULTS_CSV = "data/output/results.csv"
-TOP_K = 10                               # top-K results per query
-# ------------------------------------------------
+DEFAULT_TOP_K = 10
+
+# ----------------------------------------
 
 
 def load_documents(html_dir):
+    """Load and clean all HTML documents."""
     doc_ids = []
     texts = []
 
@@ -27,8 +31,7 @@ def load_documents(html_dir):
         soup = BeautifulSoup(html, "html.parser")
         text = soup.get_text(separator=" ", strip=True)
 
-        document_id = os.path.splitext(filename)[0]  # filename without .html
-
+        document_id = os.path.splitext(filename)[0]
         doc_ids.append(document_id)
         texts.append(text)
 
@@ -36,80 +39,181 @@ def load_documents(html_dir):
 
 
 def build_tfidf(doc_texts):
+    """Build TF-IDF vectorizer and document matrix."""
     vectorizer = TfidfVectorizer(stop_words="english")
     doc_matrix = vectorizer.fit_transform(doc_texts)
     return vectorizer, doc_matrix
 
 
-def read_queries(csv_path):
-    queries = []
-    with open(csv_path, newline="", encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            queries.append({
-                "query_id": row["query_id"],
-                "query_text": row["query_text"]
-            })
-    return queries
+# ---------- Initialize IR model at startup ----------
+
+if not os.path.exists(HTML_DIR):
+    raise RuntimeError(f"HTML_DIR does not exist: {HTML_DIR}")
+
+DOC_IDS, DOC_TEXTS = load_documents(HTML_DIR)
+if not DOC_IDS:
+    raise RuntimeError(f"No HTML documents found in {HTML_DIR}")
+
+VECTORIZER, DOC_MATRIX = build_tfidf(DOC_TEXTS)
+
+# ---------- Flask app ----------
+
+app = Flask(__name__)
 
 
-def write_results(results, csv_path):
+@app.get("/health")
+def health():
+    """Simple health/status endpoint."""
+    return jsonify(
+        {
+            "status": "ok",
+            "doc_count": len(DOC_IDS),
+            "vocabulary_size": len(VECTORIZER.get_feature_names_out()),
+        }
+    )
+
+
+def validate_query_and_k(payload):
+    """Common validation for /search JSON body."""
+    if not isinstance(payload, dict):
+        return "Request body must be JSON object", None, None
+
+    query = payload.get("query", "")
+    if not isinstance(query, str) or not query.strip():
+        return "Field 'query' must be a non-empty string", None, None
+
+    k = payload.get("k", DEFAULT_TOP_K)
+    try:
+        k = int(k)
+    except (TypeError, ValueError):
+        return "Field 'k' must be an integer", None, None
+
+    if k <= 0:
+        return "Field 'k' must be positive", None, None
+
+    if k > len(DOC_IDS):
+        k = len(DOC_IDS)  # cap at corpus size
+
+    return None, query.strip(), k
+
+
+@app.post("/search")
+def search():
     """
-    results: list of dicts like
-      {"query_id": ..., "rank": 1, "document_id": ...}
+    Single free-text query.
+    JSON body:
+      { "query": "information retrieval", "k": 10 }
+    Returns JSON with ranked results.
     """
-    os.makedirs(os.path.dirname(csv_path), exist_ok=True)
-    with open(csv_path, "w", newline="", encoding="utf-8") as f:
-        writer = csv.DictWriter(f, fieldnames=["query_id", "rank", "document_id"])
-        writer.writeheader()
-        for row in results:
-            writer.writerow(row)
+    try:
+        payload = request.get_json(force=True)
+    except Exception:
+        return jsonify({"error": "Invalid JSON body"}), 400
 
+    error_msg, query, k = validate_query_and_k(payload)
+    if error_msg:
+        return jsonify({"error": error_msg}), 400
 
-def main():
-    print(f"Loading documents from {HTML_DIR} ...")
-    doc_ids, doc_texts = load_documents(HTML_DIR)
-    if not doc_ids:
-        print("No documents found in HTML_DIR. Exiting.")
-        return
-    print(f"Loaded {len(doc_ids)} documents.")
+    # Compute cosine similarity
+    q_vec = VECTORIZER.transform([query])
+    sims = cosine_similarity(q_vec, DOC_MATRIX)[0]
+    ranked_indices = sims.argsort()[::-1][:k]
 
-    print("Building TF-IDF model for documents ...")
-    vectorizer, doc_matrix = build_tfidf(doc_texts)
-
-    print(f"Reading queries from {QUERIES_CSV} ...")
-    queries = read_queries(QUERIES_CSV)
-    print(f"Loaded {len(queries)} queries.")
-
-    all_results = []
-
-    for q in queries:
-        qid = q["query_id"]
-        qtext = q["query_text"]
-
-        # Transform query into TF-IDF space
-        q_vec = vectorizer.transform([qtext])
-
-        # Cosine similarity between query and all docs
-        sims = cosine_similarity(q_vec, doc_matrix)[0]  # 1 x n_docs -> array
-
-        # Indices of docs sorted by similarity (high to low)
-        ranked_indices = sims.argsort()[::-1][:TOP_K]
-
-        rank = 1
-        for idx in ranked_indices:
-            doc_id = doc_ids[idx]
-            all_results.append({
-                "query_id": qid,
+    results = []
+    for rank, idx in enumerate(ranked_indices, start=1):
+        results.append(
+            {
                 "rank": rank,
-                "document_id": doc_id
-            })
-            rank += 1
+                "document_id": DOC_IDS[idx],
+                "score": float(sims[idx]),
+            }
+        )
 
-    print(f"Writing ranked results to {RESULTS_CSV} ...")
-    write_results(all_results, RESULTS_CSV)
-    print("Done.")
+    return jsonify({"query": query, "top_k": k, "results": results})
+
+
+@app.post("/search_csv")
+def search_csv():
+    """
+    Batch processor for queries in CSV format.
+    Expects a multipart/form-data upload with a 'file' field containing
+    a CSV with columns: query_id,query_text
+
+    Returns a CSV of:
+      query_id,rank,document_id,score
+    """
+    if "file" not in request.files:
+        return jsonify({"error": "No file part named 'file' in request"}), 400
+
+    file = request.files["file"]
+    if file.filename == "":
+        return jsonify({"error": "No selected file"}), 400
+
+    # Parse optional k from query parameter (?k=10)
+    k_param = request.args.get("k", DEFAULT_TOP_K)
+    try:
+        k = int(k_param)
+    except ValueError:
+        return jsonify({"error": "Parameter 'k' must be an integer"}), 400
+
+    if k <= 0:
+        return jsonify({"error": "Parameter 'k' must be positive"}), 400
+    if k > len(DOC_IDS):
+        k = len(DOC_IDS)
+
+    # Read CSV into memory
+    try:
+        stream = io.StringIO(file.stream.read().decode("utf-8"))
+        reader = csv.DictReader(stream)
+    except Exception as e:
+        return jsonify({"error": f"Failed to read CSV: {e}"}), 400
+
+    if "query_id" not in reader.fieldnames or "query_text" not in reader.fieldnames:
+        return jsonify(
+            {
+                "error": "CSV must contain 'query_id' and 'query_text' columns",
+                "fieldnames": reader.fieldnames,
+            }
+        ), 400
+
+    output_stream = io.StringIO()
+    writer = csv.writer(output_stream)
+    writer.writerow(["query_id", "rank", "document_id", "score"])
+
+    for row in reader:
+        qid = row.get("query_id", "").strip()
+        qtext = row.get("query_text", "").strip()
+
+        if not qid or not qtext:
+            # skip invalid/blank rows
+            continue
+
+        q_vec = VECTORIZER.transform([qtext])
+        sims = cosine_similarity(q_vec, DOC_MATRIX)[0]
+        ranked_indices = sims.argsort()[::-1][:k]
+
+        for rank, idx in enumerate(ranked_indices, start=1):
+            writer.writerow(
+                [qid, rank, DOC_IDS[idx], f"{float(sims[idx]):.6f}"]
+            )
+
+    csv_data = output_stream.getvalue()
+    output_stream.close()
+
+    # Optionally also write to disk for your artifacts
+    os.makedirs("data/output", exist_ok=True)
+    flask_results_path = os.path.join("data", "output", "results_flask.csv")
+    with open(flask_results_path, "w", encoding="utf-8", newline="") as f:
+        f.write(csv_data)
+
+    # Return CSV as HTTP response
+    return Response(
+        csv_data,
+        mimetype="text/csv",
+        headers={"Content-Disposition": "attachment; filename=results_flask.csv"},
+    )
 
 
 if __name__ == "__main__":
-    main()
+    # For local testing; in production you'd use a WSGI server.
+    app.run(host="127.0.0.1", port=5000, debug=True)
